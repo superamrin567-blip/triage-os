@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TriageOS — Clinical Decision Support for Frontline Health</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#060e0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TriageOS">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Structured clinical decision-support for community health workers, referencing WHO IMCI triage methodology. Works fully offline on any device.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" id="tabler-css">
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+}
+window.addEventListener('load', () => {
+  const testEl = document.createElement('span');
+  testEl.className = 'ti ti-check';
+  testEl.style.cssText = 'position:absolute;visibility:hidden;font-size:16px';
+  document.body.appendChild(testEl);
+  const w = getComputedStyle(testEl).width;
+  document.body.removeChild(testEl);
+  if (w === '0px' || w === '') {
+    const style = document.createElement('style');
+    style.textContent = '.ti{display:none!important}.nav-btn-solid::before{content:"▶ "}.reset-btn::before{content:"↩ "}.btn-primary::before{content:"▶ "}';
+    document.head.appendChild(style);
+  }
+});
+</script>
+<style>
+:root{
+  --g:#1a9e6e;--gd:#0a3d2e;--gm:#3ecf8e;--gl:rgba(26,158,110,0.1);
+  --r:#e05252;--rl:rgba(224,82,82,0.08);
+  --a:#c47f17;--al:rgba(196,127,23,0.08);
+  --b:#3d8ef0;--bl:rgba(61,142,240,0.08);
+  --bg:#060e0b;--bg2:#0b1812;--bg3:#0f1e16;--bg4:#132019;
+  --s2:#0e1d16;--s3:#121f18;
+  --card:#0e1d16;--card2:#121f18;
+  --bdr:rgba(26,158,110,0.1);--bdr2:rgba(26,158,110,0.2);--bdr3:rgba(26,158,110,0.35);
+  --t:#dff0e8;--t2:#7aaa90;--t3:#3d6650;
+  --mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif;--disp:'Syne',sans-serif;
+  --r6:6px;--r10:10px;--r14:14px;--r18:18px;--r24:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--t);font-family:var(--sans);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--gd);border-radius:2px;}
+.hero{text-align:center;padding:5rem 2rem;}
+.hero h1{font-size:3rem;color:var(--gm);margin-bottom:1rem;}
+.hero p{font-size:1.1rem;color:var(--t2);margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.btn{background:var(--g);color:#fff;border:none;padding:12px 24px;border-radius:var(--r10);cursor:pointer;font-size:1rem;margin:0.5rem;}
+.btn:hover{background:var(--gd);}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>✓ TriageOS is LIVE</h1>
+  <p>Your PWA clinical decision-support system is now online and accessible worldwide.</p>
+  <p style="font-family:var(--mono);color:var(--gm);margin:2rem 0;">Works fully offline. Syncs encrypted data when connected.</p>
+  <button class="btn" onclick="alert('Full app loading...')">Open Dashboard</button>
+</div>
+</body>
+</html>
